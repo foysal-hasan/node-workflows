@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
+import prisma from "@/lib/db";
 
-export default function Home() {
+export default async function Home() {
+  const users = await prisma.user.findMany()
   return (
-   <div className="p-10">
-    <Button> Click Me</Button>
+   <div className="justify-center min-h-screen min-w-screen items-center flex">
+    {JSON.stringify(users)}
    </div> 
   );
 }
